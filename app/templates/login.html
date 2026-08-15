@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Sign In</h1>
+<form action="" method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <p>
+        {{ form.username.label }}<br>
+        {{ form.username(size=32) }}<br>
+        {% for error in form.username.errors %}
+        <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(size=32) }}<br>
+        {% for error in form.password.errors %}
+        <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </p>
+    <p>{{ form.remember_me() }} {{ form.remember_me.label }}</p>
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}
+
+<!-- 
+This template expects a form object instantiated from the 
+LoginForm class to be given as an arugment
+ 
+The HTML <form> element creates a container for the web form
+
+The action attribute tells the browser the URL that should be used
+when submitting information the user enters in the form
+
+When the action is set to an empty string, the form is submitted to
+the URL currently in the address bar
+
+The method attribute specifies the HTTP method that should be used
+when submitting the form to the server
+
+The novalidate attribute tells the web browser to not apply validation
+to the fields in this form, leaving the task to the Flask application
+running in the server (optional)
+
+The form.hidden_tag() template argument generates a hidden field that
+includes a token used to protect the form against CSRF attacks
+(Make sure to include this hidden field and have the SECRET_KEY
+defined in the Flask configuration in config.py)
+-->
